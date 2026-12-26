@@ -1,0 +1,377 @@
+! ======= 1. COLORS: pink/magenta to classic red =======
+
+! Player progress bar, playhead dot, pull indicator
+youtube.com##.ytp-play-progress:style(background: #F00 !important;)
+youtube.com##.ytp-swatch-background-color:style(background: #F00 !important;)
+youtube.com##div.ytp-scrubber-pull-indicator:style(color: #F00 !important; background-color: #F00 !important;)
+youtube.com##html[refresh], [refresh]:style(--yt-spec-static-brand-red: #F00 !important; --yt-spec-static-overlay-background-brand: rgba(255, 0, 0, 0.9) !important;)
+
+! Underline below the CC button
+youtube.com##.ytp-chrome-controls .ytp-button[aria-pressed]::after:style(background: #F00 !important;)
+
+! Watched bar on thumbnails (old + new layout)
+youtube.com###progress.ytd-thumbnail-overlay-resume-playback-renderer:style(background: #F00 !important;)
+youtube.com##.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment:style(background: #F00 !important;)
+
+! Shorts progress bar and playhead dot (class names are case-sensitive, so both spellings)
+youtube.com##.ytProgressBarLineProgressBarPlayed, .YtProgressBarLineProgressBarPlayed:style(background: #F00 !important;)
+youtube.com##.ytProgressBarPlayheadProgressBarPlayheadDot, .YtProgressBarPlayheadProgressBarPlayheadDot:style(background-color: #F00 !important;)
+
+! Shorts icon
+youtube.com##:not(ytd-thumbnail-overlay-toggle-button-renderer) > #icon > .yt-icon-shape.style-scope.yt-icon.yt-spec-icon-shape > div > svg > path:first-of-type:style(fill: #F00 !important;)
+
+! YouTube logo, and anything else drawn with the new red
+youtube.com###logo-icon > .yt-spec-icon-shape.yt-icon.style-scope.yt-icon-shape > div > svg > g:first-of-type > path:first-of-type:style(fill: #F00 !important;)
+youtube.com##[fill="#FF0033" i], [fill="#F03" i]:style(fill: #F00 !important;)
+
+! Notification badge
+youtube.com##.yt-spec-icon-badge-shape__badge:style(background: #C00 !important; color: #FFF !important;)
+
+! Loading bar at the top of the page
+youtube.com###progress.yt-page-navigation-progress:style(background: #F00 !important;)
+
+! YouTube link icon in video descriptions
+youtube.com##.yt-core-attributed-string--inline-block-mod > img[src*="/yt_favicon"]:style(filter: brightness(100%) saturate(100%) hue-rotate(18deg) !important;)
+
+! Live ring around avatars
+youtube.com##.yt-spec-avatar-shape--cairo-refresh.yt-spec-avatar-shape--live-ring::after:style(background: #F00 !important;)
+
+! Solid title bar + player settings badge color
+youtube.com##html, [light]:style(--yt-frosted-glass-desktop: rgba(255, 255, 255, 1) !important; --yt-spec-red-indicator: #F00 !important;)
+youtube.com##html[dark], [dark]:style(--yt-frosted-glass-desktop: rgba(15, 15, 15, 1) !important; --yt-spec-red-indicator: #F00 !important;)
+
+! Old favicon. To use the second line, remove the "! " and tick
+! "Allow custom filters requiring trust" at the top of My filters.
+www.youtube.com##head > link[rel*="icon"]:remove()
+! www.youtube.com$uritransform=/(\/desktop\/........\/img\/)logos\//\$1/
+
+
+! ======= 2. HOME FEED =======
+
+! Videos per row
+youtube.com##.style-scope.ytd-rich-grid-renderer:style(--ytd-rich-grid-items-per-row: 4 !important;)
+
+! Hide upcoming videos
+www.youtube.com##ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"])
+www.youtube.com##ytd-rich-item-renderer:has(badge-shape:has-text(/^\s*upcoming\s*$/i))
+
+! Hide livestreams
+www.youtube.com##ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"])
+www.youtube.com##ytd-rich-item-renderer:has(span:has-text(/^\s*\d\S*\s+watching\s*$/i))
+
+! No background color when hovering over a video
+www.youtube.com##ytd-browse ytd-rich-item-renderer:style(background-color: transparent !important; box-shadow: none !important;)
+
+
+! ======= 3. SEARCH RESULTS =======
+
+! Unrelated shelves (matches the shelf heading only, not video titles)
+www.youtube.com##ytd-shelf-renderer:has(#title:has-text(/^\s*(People also watched|For you|Previously watched|Latest from|Explore more|Related to your search|Watch again|Learn while you.re at home)\b/i))
+
+! "People also search for" / "Searches related to"
+youtube.com##ytd-horizontal-card-list-renderer.ytd-item-section-renderer.style-scope
+
+! Side panel
+youtube.com###secondary > .ytd-two-column-search-results-renderer
+youtube.com###contents > .ytd-secondary-search-container-renderer.style-scope
+
+
+! ======= 4. WATCH PAGE =======
+
+! Expandable metadata box
+www.youtube.com###collapsed-title > .ytd-expandable-metadata-renderer.style-scope
+www.youtube.com##.ytd-watch-flexy.style-scope > .ytd-expandable-metadata-renderer.style-scope
+
+! Title size
+youtube.com##yt-formatted-string.style-scope.ytd-watch-metadata:style(font-size: 20px !important; line-height: 28px !important;)
+
+! Smaller thumbnails in suggested videos
+youtube.com###related #thumbnail.ytd-rich-grid-media:style(margin-right: 8px !important; height: 94px !important; width: 168px !important; min-width: 168px !important;)
+youtube.com###related #avatar-container, #related #avatar-link.ytd-rich-grid-media, #related #attached-survey.ytd-rich-grid-media, #related .ytd-rich-shelf-renderer .button-container.ytd-rich-shelf-renderer:style(display: none !important;)
+youtube.com###related #dismissible.ytd-rich-grid-media:style(display: flex !important; flex-direction: row !important;)
+youtube.com###related #details.ytd-rich-grid-media:style(width: 100% !important; min-width: 0 !important;)
+youtube.com###related #contents ytd-rich-item-renderer:style(margin: 8px 0 0 0 !important;)
+youtube.com###related ytd-rich-grid-row #contents.ytd-rich-grid-row, #related h3.ytd-rich-grid-media, #related ytd-rich-section-renderer #content, #related #rich-shelf-header.ytd-rich-shelf-renderer:style(margin: 0 !important;)
+youtube.com###related ytd-rich-item-renderer, #related ytd-rich-item-renderer.ytd-rich-grid-row, #content.ytd-rich-item-renderer:style(width: 100% !important;)
+youtube.com###related #video-title.ytd-rich-grid-media:style(font-size: 1.4rem !important;)
+youtube.com###related .ytd-channel-name a, #related #metadata-line.ytd-video-meta-block span:style(font-size: 12px !important;)
+youtube.com###related ytd-rich-grid-renderer #contents:style(padding-top: 0 !important;)
+youtube.com###related .ytd-rich-shelf-renderer ytd-rich-item-renderer.ytd-rich-shelf-renderer:style(width: 130px !important; min-width: 130px !important;)
+youtube.com###related #contents.ytd-rich-shelf-renderer:style(display: flex !important; flex-direction: row !important; gap: 8px !important; flex-wrap: nowrap !important; max-width: 400px !important; overflow-x: scroll !important; overflow-y: hidden !important;)
+youtube.com###related .ytd-rich-shelf-renderer .yt-core-image:style(object-fit: cover !important;)
+youtube.com###related ytd-rich-section-renderer #contents:style(margin-left: 0 !important;)
+youtube.com###related #contents ytd-rich-section-renderer ytd-rich-item-renderer:style(margin-top: 0 !important;)
+youtube.com###related .ytd-rich-shelf-renderer ytd-rich-item-renderer.ytd-rich-shelf-renderer[hidden=""]:style(display: block !important;)
+youtube.com###related #dismissible.ytd-rich-shelf-renderer:style(margin: 0 !important; border-color: transparent !important;)
+
+
+! ======= 5. PLAYER CONTROLS: old look (converted from the "FIX NEW UI" userstyle) =======
+
+youtube.com##:root:style(--toolbar-height: 52px !important; --element-margin: 6px !important; --element-height: calc(var(--toolbar-height) - var(--element-margin)) !important; --bg-color: transparent !important;)
+
+! Size
+youtube.com##.ytp-delhi-modern .ytp-tooltip:style(margin-top: 12px !important;)
+youtube.com##.ytp-delhi-modern .ytp-chrome-bottom, .ytp-delhi-modern .ytp-chrome-controls, .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-chrome-bottom, .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-right-controls .ytp-right-controls-right, .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-right-controls .ytp-right-controls-left:style(height: var(--toolbar-height) !important; line-height: var(--toolbar-height) !important;)
+youtube.com##.ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-progress-bar-container, .ytp-delhi-modern:not(.ytp-player-minimized) .ytp-progress-bar-container:style(bottom: var(--toolbar-height) !important;)
+youtube.com##.ytp-delhi-modern.ytp-big-mode.ytp-fullscreen-grid-peeking .ytp-overlays-container, .ytp-delhi-modern.ytp-fullscreen-grid-peeking .ytp-overlays-container:style(bottom: calc(var(--toolbar-height) + 20px) !important;)
+youtube.com##.ytp-delhi-modern .ytp-chrome-controls .ytp-right-controls, .ytp-delhi-modern .ytp-prev-button:not(.ytp-miniplayer-button-container > *), .ytp-delhi-modern .ytp-chrome-controls .ytp-next-button:not(.ytp-miniplayer-button-container > *).ytp-playlist-ui:style(margin: var(--element-margin) 0 !important; padding: 0 !important;)
+youtube.com##.ytp-delhi-modern.ytp-delhi-horizontal-volume-controls .ytp-volume-area:style(margin: var(--element-margin) 0 !important;)
+youtube.com##.ytp-delhi-modern .ytp-time-display:not(.ytp-miniplayer-ui *), .ytp-delhi-modern .ytp-chapter-container:style(padding: var(--element-margin) 0 !important;)
+
+! Play button and icon
+youtube.com##.ytp-delhi-modern .ytp-chrome-controls .ytp-play-button:style(margin: var(--element-margin) 0 !important; height: var(--element-height) !important; width: var(--element-height) !important; top: -2px !important;)
+youtube.com##.ytp-delhi-modern-icons .ytp-chrome-controls .ytp-play-button svg:style(padding: 10px !important; height: 26px !important; width: 26px !important;)
+
+! Dark gradient behind the controls
+youtube.com##.ytp-chrome-bottom::after:style(content: "" !important; position: absolute !important; left: -100px !important; bottom: -2px !important; width: calc(100% + 200px) !important; height: calc(var(--toolbar-height) + 10px) !important; background: linear-gradient(0deg, rgba(0, 0, 0, 0.67), transparent) !important; z-index: -1 !important;)
+
+! Fullscreen
+youtube.com##.ytp-delhi-modern.ytp-delhi-horizontal-volume-controls.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-volume-area, .ytp-big-mode .ytp-volume-slider, .ytp-delhi-modern .ytp-chrome-controls .ytp-mute-button, .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-time-display, .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-chrome-controls .ytp-next-button:not(.ytp-miniplayer-button-container > *), .ytp-big-mode.ytp-delhi-modern .ytp-chrome-controls .ytp-prev-button:not(.ytp-miniplayer-button-container > *), .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-time-wrapper, .ytp-delhi-modern.ytp-big-mode:not(.ytp-xsmall-width-mode) .ytp-chapter-title.ytp-button:style(--element-margin: 2px !important; height: var(--element-height) !important; min-height: var(--element-height) !important; line-height: var(--element-height) !important; margin-top: 0 !important; margin-bottom: 0 !important;)
+youtube.com##.ytp-big-mode.ytp-delhi-modern-icons .ytp-chrome-controls .ytp-button:not(.ytp-play-button):not(.ytp-volume-icon) svg:style(padding-top: 14px !important;)
+youtube.com##.ytp-big-mode.ytp-delhi-modern.ytp-delhi-horizontal-volume-controls .ytp-volume-area .ytp-volume-icon svg:style(padding-top: 10px !important;)
+
+! No pill backgrounds
+youtube.com##.ytp-delhi-modern .ytp-time-wrapper:not(.ytp-miniplayer-ui *), .ytp-delhi-modern.ytp-delhi-horizontal-volume-controls .ytp-volume-area, .ytp-delhi-modern .ytp-chrome-controls .ytp-play-button, .ytp-delhi-modern .ytp-chrome-controls .ytp-right-controls, .ytp-delhi-modern .ytp-chrome-controls > * > *, .ytp-delhi-modern .ytp-chapter-title.ytp-button:style(background: var(--bg-color) !important;)
+
+
+! End screen
+youtube.com##.ytp-fullscreen-grid-active.html5-video-player.ended-mode .ytp-modern-videowall-still:nth-child(n+4):nth-child(-n+10):style(display: block !important;)
+youtube.com##.ytp-fullscreen-grid-active.html5-video-player.ended-mode .ytp-modern-videowall-still:nth-child(n+11), .ytp-fullscreen-grid-expand-button:style(display: none !important;)
+youtube.com##.ytp-fullscreen-grid-active.ytp-grid-scrollable .ytp-fullscreen-grid:style(top: 10% !important;)
+youtube.com##.ytp-fullscreen-grid-stills-container:style(grid-template-columns: repeat(5, 1fr) !important;)
+
+
+! ======= 6. EXPERIMENT FLAGS =======
+
+! Old watch page layout
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_grid, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_page_columns_top_padding, 24)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_page_horizontal_margin, 24)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_max_player_width, 1280)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_grid_hide_chips, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_grid_reduced_top_margin_rich_grid, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.swatcheroo_direct_use_rich_grid, false)
+
+! Comments
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.small_avatars_for_comments, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.small_avatars_for_comments_ep, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_watch_compact_comments, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_watch_compact_comments_header, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.optimal_reading_width_comments_ep, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_comments_panel_button, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_comments_ep_disable_theater, true)
+
+! Live chat
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.live_chat_over_engagement_panels, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.live_chat_scaled_height, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.live_chat_smaller_min_height, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_watch_theater_chat, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_watch_theater_fixed_chat, false)
+
+! Shorts
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.desktop_shorts_volume_controls, true)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.reels_web_disable_persistent_guide_shorts, true)
+
+! Logging
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_player_check_ad_state_on_stop, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.html5_force_debug_data_for_client_tmp_logs, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_watch_log_theater_mode, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.enable_is_extended_monitoring, false)
+
+! Other
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.main_app_sink_wrapper_batch_1, true)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_enable_deeper_metadata_highlight_styling, true)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_player_enable_featured_product_banner_exclusives_on_desktop, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.main_app_controller_extraction_batch_18, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.main_app_controller_extraction_batch_19, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.no_iframe_for_web_stickiness, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.remove_masthead_channel_banner_on_refresh, false)
+
+! Old square look (these were plain JavaScript lines, so they never ran before)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_rounded_thumbnails, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_watch_rounded_player_large, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_rounded_containers, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_button_rework, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_modern_buttons, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_modern_dialogs, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_modern_chips, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_modern_subscribe, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_amsterdam_playlists, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_darker_dark_theme, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_guide_ui_refresh, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_sheets_ui_refresh, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_snackbar_ui_refresh, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_segmented_like_dislike_button, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_animated_like, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.web_animated_like_lazy_load, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_metadata_refresh, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_modern_metapanel, false)
+youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_watch_modern_panels, false)
+
+! Left off because it may break the video player. Remove the "! " to try it.
+! youtube.com##+js(set, yt.config_.EXPERIMENT_FLAGS.kevlar_use_ytd_player, false)
+
+
+! ======= 7. OLD 2021 LIKE / DISLIKE BUTTONS =======
+
+! Hide the new icons
+youtube.com##ytd-comment-engagement-bar #like-button button svg, ytd-comment-engagement-bar #dislike-button button svg, segmented-like-dislike-button-view-model like-button-view-model button svg, segmented-like-dislike-button-view-model dislike-button-view-model button svg:style(visibility: hidden !important;)
+youtube.com##ytd-comment-engagement-bar #like-button button :has(> svg), ytd-comment-engagement-bar #dislike-button button :has(> svg), segmented-like-dislike-button-view-model like-button-view-model button :has(> svg), segmented-like-dislike-button-view-model dislike-button-view-model button :has(> svg):style(position: relative !important;)
+
+! Solid 2021 thumbs: comments
+youtube.com##ytd-comment-engagement-bar #like-button button :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; background: #909090 !important; transform: translate(-50%, -50%) scale(0.67) !important; clip-path: path("M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z") !important;)
+youtube.com##ytd-comment-engagement-bar #dislike-button button :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; background: #909090 !important; transform: translate(-50%, -50%) scale(0.67) !important; clip-path: path("M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z") !important;)
+
+! Solid 2021 thumbs: under the video
+youtube.com##segmented-like-dislike-button-view-model like-button-view-model button :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; background: var(--yt-spec-text-primary, #FFF) !important; transform: translate(-50%, -50%) !important; clip-path: path("M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z") !important;)
+youtube.com##segmented-like-dislike-button-view-model dislike-button-view-model button :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; background: var(--yt-spec-text-primary, #FFF) !important; transform: translate(-50%, -50%) !important; clip-path: path("M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z") !important;)
+
+! Blue when you have liked or disliked
+youtube.com##ytd-comment-engagement-bar #like-button button[aria-pressed="true"] :has(> svg)::before, ytd-comment-engagement-bar #dislike-button button[aria-pressed="true"] :has(> svg)::before, segmented-like-dislike-button-view-model like-button-view-model button[aria-pressed="true"] :has(> svg)::before, segmented-like-dislike-button-view-model dislike-button-view-model button[aria-pressed="true"] :has(> svg)::before:style(background: #3EA6FF !important;)
+
+! No pill or divider under the video
+youtube.com##segmented-like-dislike-button-view-model button:style(background: transparent !important;)
+youtube.com##segmented-like-dislike-button-view-model button::after:style(display: none !important;)
+
+! Block FaselPlus, the site it redirects to
+||faselplus.ac^$all
+||faselplus.$popup
+
+! FaselHD: stop clicks from opening new tabs
+faselhd.*##+js(nowoif)
+faselhd.*##+js(ra, href, a[href*="faselplus."], stay)
+
+! ======= 9. OLD 2021 NOTIFICATION BELL =======
+
+! Hide the new outlined bell
+youtube.com##ytd-notification-topbar-button-renderer svg:style(visibility: hidden !important;)
+youtube.com##ytd-notification-topbar-button-renderer :has(> svg):style(position: relative !important;)
+
+! Solid bell
+youtube.com##ytd-notification-topbar-button-renderer :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; transform: translate(-50%, -50%) !important; background: currentcolor !important; clip-path: path("M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z") !important;)
+
+! ======= 10. OLD 2021 SIDEBAR ICONS =======
+
+! Hide the new outlined icons
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) :is(a[href="/"], a[href^="/feed/subscriptions"], a[href^="/feed/history"], a[href^="/feed/playlists"], a[href^="/playlist?list=WL"], a[href^="/playlist?list=LL"], a[href*="/videos"][href*="/channel/"]) .guide-icon svg:style(visibility: hidden !important;)
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) :is(a[href="/"], a[href^="/feed/subscriptions"], a[href^="/feed/history"], a[href^="/feed/playlists"], a[href^="/playlist?list=WL"], a[href^="/playlist?list=LL"], a[href*="/videos"][href*="/channel/"]) .guide-icon :has(> svg):style(position: relative !important;)
+
+! Solid gray icons
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) :is(a[href="/"], a[href^="/feed/subscriptions"], a[href^="/feed/history"], a[href^="/feed/playlists"], a[href^="/playlist?list=WL"], a[href^="/playlist?list=LL"], a[href*="/videos"][href*="/channel/"]) .guide-icon :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; transform: translate(-50%, -50%) !important; background: #909090 !important;)
+
+! Brighter icon for the page you are on
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer)[active][active][active][active] .guide-icon :has(> svg)::before:style(background: var(--yt-spec-text-primary, #F1F1F1) !important;)
+
+! Home
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href="/"] .guide-icon :has(> svg)::before:style(clip-path: path("M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z") !important;)
+
+! Subscriptions
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href^="/feed/subscriptions"] .guide-icon :has(> svg)::before:style(clip-path: path("M20 8H4V6h16v2zm-2-6H6v2h12V2zm4 10v8c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2zm-6 4l-6-3.27v6.53L16 16z") !important;)
+
+! History
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href^="/feed/history"] .guide-icon :has(> svg)::before:style(clip-path: path("M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z") !important;)
+
+! Playlists
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href^="/feed/playlists"] .guide-icon :has(> svg)::before:style(clip-path: path("M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z") !important;)
+
+! Watch later
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href^="/playlist?list=WL"] .guide-icon :has(> svg)::before:style(clip-path: path("M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z") !important;)
+
+! Liked videos
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href^="/playlist?list=LL"] .guide-icon :has(> svg)::before:style(clip-path: path("M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z") !important;)
+
+! Your videos
+youtube.com##:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) a[href*="/videos"][href*="/channel/"] .guide-icon :has(> svg)::before:style(clip-path: path(evenodd, "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM10 8l6 4-6 4z") !important;)
+
+! ======= 11. OLD 2021 THUMBNAIL HOVER BUTTONS =======
+
+! Small square dark buttons
+youtube.com##ytd-thumbnail-overlay-toggle-button-renderer, yt-thumbnail-hover-overlay-toggle-actions-view-model button:style(width: 28px !important; height: 28px !important; min-width: 0 !important; padding: 0 !important; border-radius: 2px !important; background: rgba(0, 0, 0, 0.8) !important;)
+
+! Hide the new icons (the checkmark after you click stays)
+youtube.com##ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(1):not([toggled]) svg, yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(1) button:not([aria-pressed="true"]) svg, ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(2):not([toggled]) svg, yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(2) button:not([aria-pressed="true"]) svg:style(visibility: hidden !important;)
+youtube.com##ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(1):not([toggled]) :has(> svg), yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(1) button:not([aria-pressed="true"]) :has(> svg), ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(2):not([toggled]) :has(> svg), yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(2) button:not([aria-pressed="true"]) :has(> svg):style(position: relative !important;)
+
+! Solid white icons
+youtube.com##ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(1):not([toggled]) :has(> svg)::before, yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(1) button:not([aria-pressed="true"]) :has(> svg)::before, ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(2):not([toggled]) :has(> svg)::before, yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(2) button:not([aria-pressed="true"]) :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; transform: translate(-50%, -50%) scale(0.83) !important; background: #FFF !important;)
+
+! Watch later
+youtube.com##ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(1):not([toggled]) :has(> svg)::before, yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(1) button:not([aria-pressed="true"]) :has(> svg)::before:style(clip-path: path("M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z") !important;)
+
+! Add to queue
+youtube.com##ytd-thumbnail-overlay-toggle-button-renderer:nth-of-type(2):not([toggled]) :has(> svg)::before, yt-thumbnail-hover-overlay-toggle-actions-view-model > :nth-child(2) button:not([aria-pressed="true"]) :has(> svg)::before:style(clip-path: path("M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z") !important;)
+
+! ======= 12. CHANNEL ROW UNDER THE VIDEO =======
+
+! Solid white subscribe bell (YouTube's crossed-out bell stays when notifications are off)
+youtube.com###notification-preference-button button:not([aria-label*="no notifications" i]) > :first-child svg:style(visibility: hidden !important;)
+youtube.com###notification-preference-button button:not([aria-label*="no notifications" i]) > :first-child :has(> svg):style(position: relative !important;)
+youtube.com###notification-preference-button button:not([aria-label*="no notifications" i]) > :first-child :has(> svg)::before:style(content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; transform: translate(-50%, -50%) !important; background: var(--yt-spec-text-primary, #FFF) !important; clip-path: path("M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z") !important;)
+
+! Ringing bell when notifications are set to All (English YouTube only)
+youtube.com###notification-preference-button button[aria-label*="all notifications" i] > :first-child :has(> svg)::before:style(clip-path: path("M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2c.15-2.65 1.51-4.97 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43c2.02 1.45 3.39 3.77 3.54 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z") !important;)
+
+! Flat row: no gray pills or circles, soft highlight on hover
+youtube.com##ytd-watch-metadata #actions button, ytd-watch-metadata #notification-preference-button button:style(background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important;)
+youtube.com##ytd-watch-metadata #actions segmented-like-dislike-button-view-model div:not([id^="ryd"]):not([class*="ryd"]):style(background: transparent !important; box-shadow: none !important; backdrop-filter: none !important;)
+youtube.com##ytd-watch-metadata #actions button:hover, ytd-watch-metadata #notification-preference-button button:hover:style(background: rgba(128, 128, 128, 0.25) !important;)
+
+! Optional: hide the line under the thumbs (like/dislike ratio from Return YouTube Dislike).
+! Remove the "! " to use it.
+youtube.com##.ryd-tooltip
+
+! ======= 13. HIDE ASK =======
+
+! Ask button under the video
+youtube.com##ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Ask" i])
+youtube.com##ytd-watch-metadata #actions button[aria-label^="Ask" i]
+
+! Ask box inside the video description
+youtube.com##yt-video-description-youchat-section-view-model
+
+! Remove the leftover outline around the buttons
+youtube.com##ytd-watch-metadata #actions button::before, ytd-watch-metadata #actions button::after, ytd-watch-metadata #actions segmented-like-dislike-button-view-model div::after:style(border: none !important; box-shadow: none !important; background: none !important;)
+
+! ======= 14. VIDEO TITLE + CHANNEL NAME =======
+
+! Video title: same font as the channel name, but bigger and bolder
+youtube.com##ytd-watch-metadata #title h1, ytd-watch-metadata #title h1 yt-formatted-string:style(font-family: Roboto, Arial, sans-serif !important; font-size: 22px !important; line-height: 30px !important; font-weight: 700 !important; font-stretch: normal !important; font-variation-settings: normal !important; letter-spacing: normal !important;)
+
+! Channel name: smaller and slightly softer, so the title stands out
+youtube.com##ytd-watch-metadata #owner ytd-channel-name yt-formatted-string, ytd-watch-metadata #owner ytd-channel-name a:style(font-size: 15px !important; line-height: 20px !important; font-weight: 500 !important; opacity: 0.95 !important;)
+
+! ======= 15. NO -5 / +5 BUBBLE ON THE PROGRESS BAR =======
+youtube.com##.ytp-scrubber-container > :not(.ytp-scrubber-button)
+youtube.com##.ytp-scrubber-button > :not(.ytp-scrubber-pull-indicator)
+youtube.com##.ytp-scrubber-button:style(max-width: 20px !important; max-height: 20px !important; color: transparent !important;)
+
+! ======= 16. KEEP PLAYER BUTTONS VISIBLE WHILE SKIPPING =======
+youtube.com##.html5-video-player:not(.ytp-player-minimized) .ytp-chrome-controls:style(display: flex !important; opacity: 1 !important; visibility: visible !important;)
+youtube.com##.html5-video-player:not(.ytp-player-minimized) .ytp-chrome-controls :is(.ytp-left-controls, .ytp-right-controls):style(opacity: 1 !important; visibility: visible !important;)
+
+! ======= 17. HIDE SUGGESTED VIDEOS =======
+youtube.com##ytd-watch-flexy #related
+youtube.com##.ytp-ce-element
+youtube.com##.ytp-endscreen-content
+youtube.com##.ytp-fullscreen-grid
+
+! ======= 18. OLD 2021 VIDEO MENU (three dots) =======
+
+! Square menu, old dark gray
+youtube.com##ytd-menu-popup-renderer, yt-sheet-view-model, yt-contextual-sheet-layout:style(border-radius: 2px !important;)
+youtube.com##html[dark] :is(ytd-menu-popup-renderer, yt-sheet-view-model, yt-contextual-sheet-layout):style(background: #282828 !important;)
+
+! Swap the outlined icons for solid gray ones (icons not listed below stay as they are)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model) svg:style(visibility: var(--old-hide, inherit) !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model) :has(> svg):style(position: relative !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model) :has(> svg)::before:style(content: var(--old-show, none) !important; position: absolute !important; top: 50% !important; left: 50% !important; width: 24px !important; height: 24px !important; transform: translate(-50%, -50%) !important; background: #909090 !important; clip-path: var(--old-icon) !important;)
+
+! Which icon goes with which row
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Add to queue\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z") !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Save to Watch later\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z") !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Save to playlist\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z") !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Not interested\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31C15.55 19.37 13.85 20 12 20zm6.31-3.1L7.1 5.69C8.45 4.63 10.15 4 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z") !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Don.t recommend channel\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z") !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Hide channel\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z") !important;)
+youtube.com##:is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, yt-list-item-view-model):has-text(/^\s*Report\s*$/i):style(--old-hide: hidden !important; --old-show: "" !important; --old-icon: path("M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z") !important;)
+
